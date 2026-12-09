@@ -1,0 +1,42 @@
+escenario,componente,usd_anual
+A,EC2 t3.medium (24/7),364.4160
+A,EBS gp3 20 GB,19.2000
+A,Logs: ingesta DEBUG,207.0838
+A,Logs: almacenamiento Never Expire (78 meses-volumen),16.1525
+A,"Métricas personalizadas (720, alta cardinalidad)",2592.0000
+A,PutMetricData sin lotes,3732.4800
+A,Alarmas (20),24.0000
+A,Dashboards (6),108.0000
+A,TOTAL,7063.3324
+B,"EC2 t3.medium (24/7, caso + monitoreo)",364.4160
+B,EBS gp3 20 GB,19.2000
+B,Logs: ingesta (medida),69.0279
+B,Logs: almacenamiento 14 días,0.3866
+B,Métricas de filtro (4),14.4000
+B,Alarmas estándar (6),7.2000
+B,"Dashboard CloudWatch (1, dentro de los 3 gratuitos)",0.0000
+B,Logs Insights (30 GB escaneados/mes),1.8000
+B,"GetMetricData de Grafana (panel 30 s, 10 h/día)",4.3200
+B,Live Tail (30 min/mes),3.6000
+B,SNS correo (capa gratuita: 1.000/mes),0.0000
+B,AWS Budgets (2 primeros gratuitos),0.0000
+B,TOTAL,484.3505
+C,EC2 t3.small dedicado al monitoreo,182.2080
+C,EBS gp3 30 GB (TSDB 15 días + Grafana),28.8000
+C,Logs: ingesta (6 plataformas),69.0279
+C,Logs: almacenamiento 14 días,0.3866
+C,S3 Glacier IR: archivo acumulado 12 meses (78 meses-volumen),0.7179
+C,S3: PUT de exportaciones diarias (6 objetos/día),0.0108
+C,S3: transiciones de ciclo de vida,0.0432
+C,"Métricas agregadas por servicio (4, sin InstanceId)",14.4000
+C,Alarmas estándar (6),7.2000
+C,Dashboard CloudWatch (1),0.0000
+C,Logs Insights (30 GB escaneados/mes),1.8000
+C,GetMetricData de Grafana,4.3200
+C,Live Tail (30 min/mes),3.6000
+C,TOTAL,312.5144
+
+sensibilidad,mtta_min,mitigacion_min,perdida_evitada_clp
+pesimista,22.5,112.5,53726904
+base,15,75,86943765
+optimista,7.5,37.5,120160627

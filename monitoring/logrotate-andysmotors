@@ -1,0 +1,20 @@
+# Rotación local de los logs JSON de las seis plataformas (/etc/logrotate.d/andysmotors).
+# logrotate solo acepta comentarios en líneas propias: cada directiva se explica en la línea anterior.
+/var/log/andysmotors/*.log {
+    # Rota una vez al día
+    daily
+    # Conserva tres archivos antiguos en disco; el histórico de 14 días vive en CloudWatch Logs
+    rotate 3
+    # Rota antes de tiempo si un archivo supera 200 MB (protege el disco de 20 GiB)
+    maxsize 200M
+    # Comprime los archivos rotados con gzip
+    compress
+    # Deja sin comprimir el rotado más reciente por si el agente aún está leyendo su final
+    delaycompress
+    # No falla si una plataforma aún no creó su archivo
+    missingok
+    # No rota archivos vacíos
+    notifempty
+    # Copia y trunca en lugar de mover: Node.js mantiene el descriptor abierto y sigue escribiendo sin reiniciar
+    copytruncate
+}

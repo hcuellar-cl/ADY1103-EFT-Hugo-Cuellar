@@ -1,0 +1,330 @@
+{
+  "widgets": [
+    {
+      "height": 2,
+      "properties": {
+        "markdown": "# Andys Motors · INC-2026-1114 — Dashboard unificado\nLogs de las 6 plataformas en **/andysmotors/eft/plataformas** (retención 14 días) → filtros métricos **AndysMotors/Negocio** → alarmas 2 de 3 → SNS. Fuente de horas: bitácora de `simular_incidente.py`."
+      },
+      "type": "text",
+      "width": 24,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "height": 3,
+      "properties": {
+        "alarms": [
+          "arn:aws:cloudwatch:us-east-1:<ACCOUNT_ID>:alarm:AndysMotors-Agenda-Descartados-Critico",
+          "arn:aws:cloudwatch:us-east-1:<ACCOUNT_ID>:alarm:AndysMotors-CRM-Oportunidades-Huerfanas",
+          "arn:aws:cloudwatch:us-east-1:<ACCOUNT_ID>:alarm:AndysMotors-Pagos-Latencia-Proveedor",
+          "arn:aws:cloudwatch:us-east-1:<ACCOUNT_ID>:alarm:AndysMotors-Pagos-Rechazos-Anomalos",
+          "arn:aws:cloudwatch:us-east-1:<ACCOUNT_ID>:alarm:AndysMotors-Logs-Sin-Ingesta",
+          "arn:aws:cloudwatch:us-east-1:<ACCOUNT_ID>:alarm:AndysMotors-FinOps-Ingesta-Logs"
+        ],
+        "sortBy": "stateUpdatedTimestamp",
+        "title": "Estado de las alarmas (OK / ALARM)"
+      },
+      "type": "alarm",
+      "width": 24,
+      "x": 0,
+      "y": 2
+    },
+    {
+      "height": 6,
+      "properties": {
+        "annotations": {
+          "horizontal": [
+            {
+              "color": "#d62728",
+              "label": "Umbral de alarma",
+              "value": 1
+            }
+          ]
+        },
+        "metrics": [
+          [
+            "AndysMotors/Negocio",
+            "AgendamientosDescartados",
+            {
+              "label": "AgendamientosDescartados"
+            }
+          ]
+        ],
+        "period": 60,
+        "region": "us-east-1",
+        "stat": "Sum",
+        "title": "AgendamientosDescartados (eventos/min)",
+        "view": "timeSeries",
+        "yAxis": {
+          "left": {
+            "label": "eventos por minuto",
+            "min": 0,
+            "showUnits": false
+          }
+        }
+      },
+      "type": "metric",
+      "width": 6,
+      "x": 0,
+      "y": 5
+    },
+    {
+      "height": 6,
+      "properties": {
+        "annotations": {
+          "horizontal": [
+            {
+              "color": "#d62728",
+              "label": "Umbral de alarma",
+              "value": 1
+            }
+          ]
+        },
+        "metrics": [
+          [
+            "AndysMotors/Negocio",
+            "OportunidadesHuerfanas",
+            {
+              "label": "OportunidadesHuerfanas"
+            }
+          ]
+        ],
+        "period": 60,
+        "region": "us-east-1",
+        "stat": "Sum",
+        "title": "OportunidadesHuerfanas (eventos/min)",
+        "view": "timeSeries",
+        "yAxis": {
+          "left": {
+            "label": "eventos por minuto",
+            "min": 0,
+            "showUnits": false
+          }
+        }
+      },
+      "type": "metric",
+      "width": 6,
+      "x": 6,
+      "y": 5
+    },
+    {
+      "height": 6,
+      "properties": {
+        "annotations": {
+          "horizontal": [
+            {
+              "color": "#d62728",
+              "label": "Umbral de alarma",
+              "value": 15
+            }
+          ]
+        },
+        "metrics": [
+          [
+            "AndysMotors/Negocio",
+            "PagosRechazados",
+            {
+              "label": "PagosRechazados"
+            }
+          ]
+        ],
+        "period": 60,
+        "region": "us-east-1",
+        "stat": "Sum",
+        "title": "PagosRechazados (eventos/min)",
+        "view": "timeSeries",
+        "yAxis": {
+          "left": {
+            "label": "eventos por minuto",
+            "min": 0,
+            "showUnits": false
+          }
+        }
+      },
+      "type": "metric",
+      "width": 6,
+      "x": 12,
+      "y": 5
+    },
+    {
+      "height": 6,
+      "properties": {
+        "annotations": {
+          "horizontal": [
+            {
+              "color": "#d62728",
+              "label": "Umbral de alarma",
+              "value": 5
+            }
+          ]
+        },
+        "metrics": [
+          [
+            "AndysMotors/Negocio",
+            "PagosLentos",
+            {
+              "label": "PagosLentos"
+            }
+          ]
+        ],
+        "period": 60,
+        "region": "us-east-1",
+        "stat": "Sum",
+        "title": "PagosLentos (eventos/min)",
+        "view": "timeSeries",
+        "yAxis": {
+          "left": {
+            "label": "eventos por minuto",
+            "min": 0,
+            "showUnits": false
+          }
+        }
+      },
+      "type": "metric",
+      "width": 6,
+      "x": 18,
+      "y": 5
+    },
+    {
+      "height": 6,
+      "properties": {
+        "query": "SOURCE '/andysmotors/eft/plataformas' | filter mensaje = \"agendamiento descartado sin persistir\" | stats count(*) as descartados by sucursal | sort descartados desc",
+        "region": "us-east-1",
+        "title": "Agendamientos descartados por sucursal (Logs Insights)",
+        "view": "bar"
+      },
+      "type": "log",
+      "width": 8,
+      "x": 0,
+      "y": 11
+    },
+    {
+      "height": 6,
+      "properties": {
+        "query": "SOURCE '/andysmotors/eft/plataformas' | filter mensaje = \"peticion atendida\" | stats pct(duracion_ms, 95) as p95_ms, avg(duracion_ms) as promedio_ms, count(*) as peticiones by servicio | sort p95_ms desc",
+        "region": "us-east-1",
+        "title": "Latencia p95 por plataforma (ms, Logs Insights)",
+        "view": "table"
+      },
+      "type": "log",
+      "width": 8,
+      "x": 8,
+      "y": 11
+    },
+    {
+      "height": 6,
+      "properties": {
+        "query": "SOURCE '/andysmotors/eft/plataformas' | filter nivel in [\"warn\", \"error\"] and mensaje != \"escenario de falla modificado\" | stats count(*) as eventos by bin(1m), servicio",
+        "region": "us-east-1",
+        "title": "Eventos warn/error por plataforma y minuto",
+        "view": "timeSeries"
+      },
+      "type": "log",
+      "width": 8,
+      "x": 16,
+      "y": 11
+    },
+    {
+      "height": 6,
+      "properties": {
+        "query": "SOURCE '/andysmotors/eft/plataformas' | fields @timestamp, servicio, nivel, sucursal, status, duracion_ms, request_id, mensaje | filter nivel in [\"warn\", \"error\"] and mensaje != \"escenario de falla modificado\" | sort @timestamp desc | limit 25",
+        "region": "us-east-1",
+        "title": "Trazabilidad reciente: eventos de negocio y errores con request_id",
+        "view": "table"
+      },
+      "type": "log",
+      "width": 24,
+      "x": 0,
+      "y": 17
+    },
+    {
+      "height": 6,
+      "properties": {
+        "annotations": {
+          "horizontal": [
+            {
+              "label": "Única alarma previa al incidente: CPU 80 %",
+              "value": 80
+            }
+          ]
+        },
+        "metrics": [
+          [
+            "AWS/EC2",
+            "CPUUtilization",
+            "InstanceId",
+            "i-07332401d7212dd09",
+            {
+              "label": "CPU %",
+              "stat": "Average"
+            }
+          ],
+          [
+            "AWS/EC2",
+            "NetworkIn",
+            "InstanceId",
+            "i-07332401d7212dd09",
+            {
+              "label": "Red entrada",
+              "stat": "Sum",
+              "yAxis": "right"
+            }
+          ],
+          [
+            "AWS/EC2",
+            "NetworkOut",
+            "InstanceId",
+            "i-07332401d7212dd09",
+            {
+              "label": "Red salida",
+              "stat": "Sum",
+              "yAxis": "right"
+            }
+          ]
+        ],
+        "period": 60,
+        "region": "us-east-1",
+        "title": "Infraestructura EC2: CPU (%) y red (bytes)",
+        "view": "timeSeries"
+      },
+      "type": "metric",
+      "width": 12,
+      "x": 0,
+      "y": 23
+    },
+    {
+      "height": 6,
+      "properties": {
+        "metrics": [
+          [
+            "AWS/Logs",
+            "IncomingBytes",
+            "LogGroupName",
+            "/andysmotors/eft/plataformas",
+            {
+              "id": "m1",
+              "label": "Bytes ingeridos (5 min)",
+              "stat": "Sum"
+            }
+          ],
+          [
+            {
+              "expression": "m1 / 1000000000 * 0.5",
+              "id": "e1",
+              "label": "Costo de ingesta USD (5 min)",
+              "yAxis": "right"
+            }
+          ]
+        ],
+        "period": 300,
+        "region": "us-east-1",
+        "title": "FinOps: ingesta de logs medida y costo estimado (USD 0,50/GB)",
+        "view": "timeSeries"
+      },
+      "type": "metric",
+      "width": 12,
+      "x": 12,
+      "y": 23
+    }
+  ]
+}

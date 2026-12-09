@@ -1,0 +1,74 @@
+## aws ce get-cost-and-usage (por etiqueta CentroDeCostos) — 2026-12-09T17:23:09Z
+{
+    "GroupDefinitions": [
+        {
+            "Type": "TAG",
+            "Key": "CentroDeCostos"
+        }
+    ],
+    "ResultsByTime": [
+        {
+            "TimePeriod": {
+                "Start": "2026-12-01",
+                "End": "2026-12-02"
+            },
+            "Total": {},
+            "Groups": [
+                {
+                    "Keys": [
+                        "CentroDeCostos$"
+                    ],
+                    "Metrics": {
+                        "UnblendedCost": {
+                            "Amount": "-0.0000000024",
+                            "Unit": "USD"
+                        }
+                    }
+                }
+            ],
+            "Estimated": true
+        },
+        {
+            "TimePeriod": {
+                "Start": "2026-12-02",
+                "End": "2026-12-03"
+            },
+            "Total": {},
+            "Groups": [
+                {
+                    "Keys": [
+                        "CentroDeCostos$"
+                    ],
+                    "Metrics": {
+                        "UnblendedCost": {
+                            "Amount": "-0.0000000024",
+                            "Unit": "USD"
+                        }
+                    }
+                }
+            ],
+            "Estimated": true
+        },
+        {
+            "TimePeriod": {
+                "Start": "2026-12-03",
+                "End": "2026-12-04"
+            },
+            "Total": {},
+            "Groups": [
+            
+## aws ce update-cost-allocation-tags-status
+
+aws: [ERROR]: An error occurred (AccessDeniedException) when calling the UpdateCostAllocationTagsStatus operation: Failed to update Cost Allocation Tag: Linked account doesn't have access to cost allocation tags.
+
+## aws budgets describe-budgets
+
+## aws pricing get-products — 2026-12-09T17:24:04Z
+
+aws: [ERROR]: An error occurred (AccessDeniedException) when calling the GetProducts operation: User: arn:aws:sts::<ACCOUNT_ID>:assumed-role/voclabs/user4133664=h.cuellar@duocuc.cl is not authorized to perform: pricing:GetProducts because no identity-based policy allows the pricing:GetProducts action
+
+## aws budgets describe-budgets (tras terraform apply)
+AndysMotors-Observabilidad-Mensual	40.0	USD	MONTHLY	0.0
+## terraform apply aws_budgets_budget con notificaciones vía SNS — 2026-12-09T17:24:56Z
+ACTUAL	80.0	None
+FORECASTED	100.0	None

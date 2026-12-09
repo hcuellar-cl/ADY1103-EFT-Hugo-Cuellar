@@ -1,0 +1,38 @@
+# Auditoría de etiquetas — 2026-12-09T17:27:06Z — región us-east-1
+
+## 1. Recursos del proyecto (Proyecto = AndysMotors-*) con sus 6 claves
+   RECURSO                                  CENTRO DE COSTOS  RESPONSABLE        PLATAFORMA  PROYECTO
+OK budget/AndysMotors-Observabilidad-Mensua CC-3010-FINANZAS  finops-andysmotors transversal Observabilidad
+OK alarm:Agenda-Descartados-Critico         CC-2040-COMERCIAL equipo-agenda      agenda      Core
+OK alarm:Agenda-Silenciosa                  CC-1020-TI        h-cuellar          transversal Observabilidad
+OK alarm:CRM-Oportunidades-Huerfanas        CC-2040-COMERCIAL equipo-crm         crm         Core
+OK alarm:FinOps-Control-Gastos-API          CC-1020-TI        h-cuellar          transversal Observabilidad
+OK alarm:FinOps-Ingesta-Logs                CC-3010-FINANZAS  finops-andysmotors transversal Observabilidad
+OK alarm:Logs-Sin-Ingesta                   CC-1020-TI        sre-andysmotors    transversal Observabilidad
+OK alarm:Pagos-Latencia-Proveedor           CC-3010-FINANZAS  equipo-pagos       pagos       Pagos
+OK alarm:Pagos-Rechazos-Anomalos            CC-3010-FINANZAS  equipo-pagos       pagos       Pagos
+OK instance/i-001cd6c6f10e2053a             CC-1020-TI        h-cuellar          transversal Observabilidad
+OK instance/i-07332401d7212dd09             CC-1020-TI        sre-andysmotors    transversal Core
+OK network-interface/eni-02308ff8fbde2a412  CC-1020-TI        sre-andysmotors    transversal Core
+OK security-group/sg-094a70e984f77603d      CC-1020-TI        h-cuellar          transversal Observabilidad
+OK security-group/sg-0fc3e71db5936d44a      CC-1020-TI        secops-andysmotors transversal Core
+OK volume/vol-07b0a831b91b9547e             CC-1020-TI        sre-andysmotors    transversal Core
+OK volume/vol-0e133798a5b5033f8             CC-1020-TI        h-cuellar          transversal Observabilidad
+OK logs:/andysmotors/debug-legacy           CC-1020-TI        h-cuellar          transversal Observabilidad
+OK logs:/andysmotors/eft/plataformas        CC-1020-TI        sre-andysmotors    transversal Observabilidad
+OK logs:/andysmotors/plataformas            CC-1020-TI        h-cuellar          transversal Observabilidad
+OK logs:/andysmotors/prometheus             CC-1020-TI        h-cuellar          transversal Observabilidad
+OK andys-alertas-finops                     CC-3010-FINANZAS  finops-andysmotors transversal Observabilidad
+OK andys-alertas-negocio                    CC-2040-COMERCIAL equipo-comercial   transversal Observabilidad
+OK andysmotors-alertas                      CC-1020-TI        h-cuellar          transversal Observabilidad
+OK andysmotors-finops-alertas               CC-1020-TI        h-cuellar          transversal Observabilidad
+
+Total: 24 recursos etiquetados · 0 con claves faltantes de la taxonomía (6 claves)
+
+## 2. Recursos EFT SIN la clave Proyecto (deben ser 0)
+0 recursos EFT sin etiquetar
+
+## 3. Distribución por centro de costos (showback)
+CC-1020-TI
+CC-2040-COMERCIAL
+CC-3010-FINANZAS

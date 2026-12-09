@@ -1,0 +1,43 @@
+#!/bin/bash
+# =============================================================================
+# bootstrap.sh.tftpl — Arranque de la instancia EFT (cloud-init, una vez, como root)
+# Plantilla de Terraform (templatefile): las variables entre llaves con signo peso las reemplaza Terraform.
+# =============================================================================
+set -euxo pipefail                                  # Corta ante cualquier error y deja traza de cada comando
+exec > >(tee -a /var/log/bootstrap-eft.log) 2>&1    # Bitácora de arranque para diagnóstico posterior
+
+# 1. Paquetes base del sistema
+dnf install -y docker git amazon-cloudwatch-agent tmux logrotate   # Motor de contenedores, agente de logs y tmux para la simulación
+systemctl enable --now docker                       # Docker arranca ahora y en cada reinicio
+usermod -aG docker ec2-user                         # ec2-user usa docker sin sudo
+
+# 2. Docker Compose v2 como plugin del CLI (el paquete de AL2023 no lo incluye)
+mkdir -p /usr/local/lib/docker/cli-plugins
+curl -fsSL https://github.com/docker/compose/releases/download/v2.32.4/docker-compose-linux-x86_64 \
+  -o /usr/local/lib/docker/cli-plugins/docker-compose   # Versión fijada para que el despliegue sea reproducible
+chmod +x /usr/local/lib/docker/cli-plugins/docker-compose
+
+# 3. Directorio de logs compartido con los contenedores + rotación local
+mkdir -p /var/log/andysmotors                       # Volumen donde cada plataforma escribe <servicio>.log
+cat > /etc/logrotate.d/andysmotors <<'ROT'
+${logrotate_conf}
+ROT
+
+# 4. CloudWatch Agent: envía los 6 archivos JSON a ${log_group}
+cat > /opt/aws/amazon-cloudwatch-agent/etc/eft-cwagent.json <<'CWA'
+${cwagent_config}
+CWA
+/opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl -a fetch-config -m ec2 -s \
+  -c file:/opt/aws/amazon-cloudwatch-agent/etc/eft-cwagent.json   # Carga la configuración e inicia el servicio
+
+# 5. Entorno del caso (repositorio del docente) con secretos generados en la propia instancia
+sudo -u ec2-user git clone --depth 1 https://github.com/asanchezo-duoc/ADY1103-Activities.git /home/ec2-user/ADY1103-Activities
+cd /home/ec2-user/ADY1103-Activities/Casos/AndysMotors/demo
+umask 077                                           # .env legible solo por su dueño
+python3 -c 'import secrets; print(f"ANDYS_ADMIN_TOKEN={secrets.token_hex(12)}\nDB_PASSWORD={secrets.token_hex(16)}")' > .env  # Nunca salen de la instancia ni van a Git
+chown ec2-user:ec2-user .env
+umask 022
+docker build -t andys-motors:local ./app            # Imagen única que ejecuta las 6 plataformas
+docker compose --profile todo up -d                 # 8 contenedores: postgres, 6 plataformas y HAProxy
+
+touch /var/log/bootstrap-eft.done                   # Marca de arranque completo

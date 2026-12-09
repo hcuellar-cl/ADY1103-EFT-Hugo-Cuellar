@@ -1,0 +1,82 @@
+{
+  "ventana_utc": {
+    "inicio": "2026-12-09T17:21:00Z",
+    "fin": "2026-12-09T18:25:00Z",
+    "horas": 1.067
+  },
+  "log_group_eft": {
+    "nombre": "/andysmotors/eft/plataformas",
+    "incoming_bytes": 29684652.0,
+    "incoming_log_events": 122977.0,
+    "bytes_por_hora": 27829361,
+    "bytes_por_evento": 241.4
+  },
+  "log_groups_andysmotors": [
+    {
+      "nombre": "/andysmotors/debug-legacy",
+      "retencion_dias": "Never Expire",
+      "stored_bytes": 0
+    },
+    {
+      "nombre": "/andysmotors/eft/plataformas",
+      "retencion_dias": 14,
+      "stored_bytes": 0
+    },
+    {
+      "nombre": "/andysmotors/plataformas",
+      "retencion_dias": 7,
+      "stored_bytes": 0
+    },
+    {
+      "nombre": "/andysmotors/prometheus",
+      "retencion_dias": 7,
+      "stored_bytes": 0
+    }
+  ],
+  "metricas_personalizadas": [
+    "AgendamientosDescartados",
+    "OportunidadesHuerfanas",
+    "PagosLentos",
+    "PagosRechazados"
+  ],
+  "alarmas_andysmotors": [
+    [
+      "AndysMotors-Agenda-Descartados-Critico",
+      "OK"
+    ],
+    [
+      "AndysMotors-Agenda-Silenciosa",
+      "OK"
+    ],
+    [
+      "AndysMotors-CRM-Oportunidades-Huerfanas",
+      "OK"
+    ],
+    [
+      "AndysMotors-FinOps-Control-Gastos-API",
+      "OK"
+    ],
+    [
+      "AndysMotors-FinOps-Ingesta-Logs",
+      "OK"
+    ],
+    [
+      "AndysMotors-Logs-Sin-Ingesta",
+      "OK"
+    ],
+    [
+      "AndysMotors-Pagos-Latencia-Proveedor",
+      "OK"
+    ],
+    [
+      "AndysMotors-Pagos-Rechazos-Anomalos",
+      "OK"
+    ]
+  ],
+  "dashboards": [
+    "AndysMotors-FinOps",
+    "AndysMotors-Incidente-Unificado",
+    "AndysMotors-Infraestructura",
+    "AndysMotors-Negocio"
+  ]
+}

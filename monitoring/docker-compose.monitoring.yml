@@ -1,0 +1,65 @@
+# =============================================================================
+# docker-compose.monitoring.yml — Stack Open Source de observabilidad (AC-1, AC-2, AC-3)
+# Se despliega junto al caso en la misma EC2:
+#   docker compose -f docker-compose.monitoring.yml up -d
+# =============================================================================
+
+services:
+  prometheus:
+    image: prom/prometheus:v3.1.0                      # Versión fijada: despliegue reproducible
+    container_name: eft-prometheus                     # Nombre estable para referenciarlo desde Grafana
+    restart: unless-stopped                            # Vuelve a arrancar tras un reinicio de la instancia
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml   # Configuración versionada en este repositorio
+      - --storage.tsdb.path=/prometheus                # Datos de la TSDB en un volumen nombrado
+      - --storage.tsdb.retention.time=15d              # Rotación por tiempo: conserva 15 días de métricas
+      - --storage.tsdb.retention.size=2GB              # Rotación por tamaño: tope de 2 GB en el disco de 20 GiB
+      - --web.enable-lifecycle                         # Permite recargar la configuración con POST /-/reload
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro   # Solo lectura: la configuración no se edita en caliente
+      - prometheus_data:/prometheus                    # Si la sesión del Learner Lab se corta, la serie no se pierde
+    ports:
+      - "9090:9090"                                    # UI y API; el Security Group la limita a la IP del estudiante
+    extra_hosts:
+      - "host.docker.internal:host-gateway"            # Nombre que apunta al host: así llega a node_exporter (red del host)
+    networks: [andys]                                  # Red del caso: llega a cada plataforma por su nombre de servicio
+
+  node-exporter:
+    image: prom/node-exporter:v1.8.2                   # Exporter oficial de métricas del sistema operativo
+    container_name: eft-node-exporter
+    restart: unless-stopped
+    network_mode: host                                 # Ve las interfaces reales de la EC2 (en una red bridge vería la del contenedor)
+    pid: host                                          # Ve los procesos del host
+    command:
+      - --path.rootfs=/host                            # Lee /proc, /sys y discos del host montado en /host
+      - --collector.filesystem.mount-points-exclude=^/(dev|proc|sys|run|var/lib/docker/.+)($|/)  # Ignora pseudo-sistemas de archivos
+    volumes:
+      - /:/host:ro,rslave                              # Raíz del host en solo lectura
+
+  grafana:
+    image: grafana/grafana:11.4.0                      # Versión fijada
+    container_name: eft-grafana
+    restart: unless-stopped
+    env_file: .env.grafana                             # GF_SECURITY_ADMIN_PASSWORD generado en la instancia (no se versiona)
+    environment:
+      GF_USERS_DEFAULT_THEME: light                    # Tema claro uniforme con las capturas web del proyecto
+      GF_AUTH_ANONYMOUS_ENABLED: "true"                # Lectura sin login para grabar los dashboards (el SG limita a la IP propia)
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer               # El acceso anónimo solo puede ver, no editar
+      GF_DATE_FORMATS_DEFAULT_TIMEZONE: browser        # Horas en la zona del navegador (Chile)
+      GF_PANELS_DISABLE_SANITIZE_HTML: "false"         # Mantiene la sanitización por defecto
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro  # Datasources y proveedor de dashboards como código
+      - ./dashboards:/var/lib/grafana/dashboards:ro    # JSON de los 3 dashboards versionados
+      - grafana_data:/var/lib/grafana                  # Estado interno de Grafana
+    ports:
+      - "3000:3000"                                    # UI; limitada por el Security Group
+    networks: [andys]                                  # Resuelve eft-prometheus por nombre
+
+networks:
+  andys:
+    name: demo_andys                                   # Red creada por el compose del caso (directorio demo/ + red andys)
+    external: true                                     # No la crea ni la borra este archivo
+
+volumes:
+  prometheus_data: {}
+  grafana_data: {}

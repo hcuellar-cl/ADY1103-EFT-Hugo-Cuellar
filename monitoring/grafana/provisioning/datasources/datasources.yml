@@ -1,0 +1,17 @@
+# Datasources de Grafana aprovisionados como código (se cargan al iniciar el contenedor)
+apiVersion: 1
+datasources:
+  - name: Prometheus                  # Métricas de infraestructura, RED y negocio
+    uid: prometheus                   # UID fijo: los dashboards JSON lo referencian
+    type: prometheus
+    access: proxy                     # Grafana consulta desde el servidor (el navegador no necesita llegar a Prometheus)
+    url: http://eft-prometheus:9090   # Nombre del contenedor en la red demo_andys
+    isDefault: true
+    jsonData:
+      timeInterval: 15s               # Igual al scrape_interval: $__rate_interval queda bien calculado
+  - name: CloudWatch                  # Uso y costo medidos en AWS (AWS/Logs, AWS/Usage)
+    uid: cloudwatch
+    type: cloudwatch
+    jsonData:
+      authType: default               # Cadena de credenciales del SDK: rol LabInstanceProfile vía IMDSv2 (hop limit 2)
+      defaultRegion: us-east-1

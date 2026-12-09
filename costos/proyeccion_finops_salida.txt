@@ -1,0 +1,58 @@
+Volumen base: medido: 29.7 MB en 1.067 h (corrida oficial) → 11.50 GB/mes de ingesta (perfil diario 13.78 h-pico)
+
+Escenario A — USD 7,063.33/año (USD 588.61/mes)
+   EC2 t3.medium (24/7)                                               364.42
+   EBS gp3 20 GB                                                       19.20
+   Logs: ingesta DEBUG                                                207.08
+   Logs: almacenamiento Never Expire (78 meses-volumen)                16.15
+   Métricas personalizadas (720, alta cardinalidad)                 2,592.00
+   PutMetricData sin lotes                                          3,732.48
+   Alarmas (20)                                                        24.00
+   Dashboards (6)                                                     108.00
+
+Escenario B — USD 484.35/año (USD 40.36/mes)
+   EC2 t3.medium (24/7, caso + monitoreo)                             364.42
+   EBS gp3 20 GB                                                       19.20
+   Logs: ingesta (medida)                                              69.03
+   Logs: almacenamiento 14 días                                         0.39
+   Métricas de filtro (4)                                              14.40
+   Alarmas estándar (6)                                                 7.20
+   Dashboard CloudWatch (1, dentro de los 3 gratuitos)                  0.00
+   Logs Insights (30 GB escaneados/mes)                                 1.80
+   GetMetricData de Grafana (panel 30 s, 10 h/día)                      4.32
+   Live Tail (30 min/mes)                                               3.60
+   SNS correo (capa gratuita: 1.000/mes)                                0.00
+   AWS Budgets (2 primeros gratuitos)                                   0.00
+
+Escenario C — USD 312.51/año (USD 26.04/mes)
+   EC2 t3.small dedicado al monitoreo                                 182.21
+   EBS gp3 30 GB (TSDB 15 días + Grafana)                              28.80
+   Logs: ingesta (6 plataformas)                                       69.03
+   Logs: almacenamiento 14 días                                         0.39
+   S3 Glacier IR: archivo acumulado 12 meses (78 meses-volumen)         0.72
+   S3: PUT de exportaciones diarias (6 objetos/día)                     0.01
+   S3: transiciones de ciclo de vida                                    0.04
+   Métricas agregadas por servicio (4, sin InstanceId)                 14.40
+   Alarmas estándar (6)                                                 7.20
+   Dashboard CloudWatch (1)                                             0.00
+   Logs Insights (30 GB escaneados/mes)                                 1.80
+   GetMetricData de Grafana                                             4.32
+   Live Tail (30 min/mes)                                               3.60
+
+Pérdida evitable en un incidente similar (MTTD medido + MTTA 15 min + mitigación 75 min):
+   Agenda  ventana 278 →  91.4 min · evitado CLP    51,069,225
+   CRM     ventana 145 →  91.8 min · evitado CLP     4,447,226
+   Pagos   ventana 160 →  92.6 min · evitado CLP    22,416,145
+   Total con costos operativos proporcionales: CLP 86,943,765 (USD 91,520)
+
+Costo anual escenario C: USD 312.51 = CLP 296,889
+Punto de equilibrio: 0.53 min de incidente (pérdida promedio CLP 556,991/min)
+ROI con un solo incidente similar al año: 29,185 %
+Razón beneficio/costo: 293 : 1
+
+Sensibilidad (escenario C, MTTA y mitigación ±50 %):
+   pesimista  MTTA  22.5 · mitigación  112.5 → evitado CLP    53,726,904 · ROI    17,997 %
+   base       MTTA  15.0 · mitigación   75.0 → evitado CLP    86,943,765 · ROI    29,185 %
+   optimista  MTTA   7.5 · mitigación   37.5 → evitado CLP   120,160,627 · ROI    40,373 %
+
+VERIFICACIÓN OK: 78 meses-volumen, 13,78 h-pico/día, suma del post-mortem = CLP 154.843.440, CLP 556.991/min

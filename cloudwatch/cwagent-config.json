@@ -1,0 +1,21 @@
+{
+  "agent": {
+    "run_as_user": "root",
+    "logfile": "/opt/aws/amazon-cloudwatch-agent/logs/amazon-cloudwatch-agent.log"
+  },
+  "logs": {
+    "force_flush_interval": 5,
+    "logs_collected": {
+      "files": {
+        "collect_list": [
+          { "file_path": "/var/log/andysmotors/web.log",     "log_group_name": "/andysmotors/eft/plataformas", "log_stream_name": "web-{instance_id}" },
+          { "file_path": "/var/log/andysmotors/stock.log",   "log_group_name": "/andysmotors/eft/plataformas", "log_stream_name": "stock-{instance_id}" },
+          { "file_path": "/var/log/andysmotors/agenda.log",  "log_group_name": "/andysmotors/eft/plataformas", "log_stream_name": "agenda-{instance_id}" },
+          { "file_path": "/var/log/andysmotors/crm.log",     "log_group_name": "/andysmotors/eft/plataformas", "log_stream_name": "crm-{instance_id}" },
+          { "file_path": "/var/log/andysmotors/pagos.log",   "log_group_name": "/andysmotors/eft/plataformas", "log_stream_name": "pagos-{instance_id}" },
+          { "file_path": "/var/log/andysmotors/gateway.log", "log_group_name": "/andysmotors/eft/plataformas", "log_stream_name": "gateway-{instance_id}" }
+        ]
+      }
+    }
+  }
+}

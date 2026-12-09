@@ -1,0 +1,22 @@
+# Estado y artefactos de Terraform (contienen IDs y datos del despliegue)
+*.tfstate
+*.tfstate.*
+.terraform/
+tfplan
+*.tfplan
+crash.log
+# Variables con datos personales (IP propia); se versiona solo terraform.tfvars.example
+terraform.tfvars
+# Credenciales y llaves: nunca en el repositorio
+*.env
+.env*
+*.pem
+credentials*
+# Video pesado (en el repo quedan los GIF)
+*.mp4
+*.mov
+*.mkv
+# Sistema y Python
+.DS_Store
+__pycache__/
+*.pyc

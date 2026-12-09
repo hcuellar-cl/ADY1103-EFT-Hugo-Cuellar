@@ -1,0 +1,1 @@
+my_ip_cidr = "203.0.113.10/32" # Reemplazar por la IP pública propia en formato /32 (curl -s https://checkip.amazonaws.com)

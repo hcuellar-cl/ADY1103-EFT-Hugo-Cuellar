@@ -1,0 +1,20 @@
+# Línea base (validación, tráfico 6 req/s, 17:13–17:15 UTC, antes de la prueba)
+pagos_totales          minutos= 2  media/min=  20.0  max/min=  23
+pagos_402              minutos= 2  media/min=   1.0  max/min=   1
+pagos_lentos           minutos= 0  media/min=   0.0  max/min=   0
+agendas_solicitadas    minutos= 2  media/min=  23.0  max/min=  24
+agendas_descartadas    minutos= 0  media/min=   0.0  max/min=   0
+
+# Corrida oficial, tramo sano antes de la primera falla (17:22–17:33 UTC, 6 req/s)
+pagos_totales          minutos=11  media/min=  23.0  max/min=  27
+pagos_402              minutos= 6  media/min=   1.2  max/min=   2
+pagos_lentos           minutos= 0  media/min=   0.0  max/min=   0
+agendas_solicitadas    minutos=11  media/min=  23.4  max/min=  30
+agendas_descartadas    minutos= 0  media/min=   0.0  max/min=   0
+
+# Corrida oficial, campaña con pagos aún sanos (17:37–17:42 UTC, 6 + 9 req/s)
+pagos_totales          minutos= 6  media/min=  49.8  max/min=  65
+pagos_402              minutos= 5  media/min=   2.8  max/min=   5
+pagos_lentos           minutos= 0  media/min=   0.0  max/min=   0
+agendas_solicitadas    minutos= 6  media/min=  52.7  max/min=  79
+agendas_descartadas    minutos= 6  media/min=  52.5  max/min=  78

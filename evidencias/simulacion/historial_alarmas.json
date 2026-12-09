@@ -1,0 +1,92 @@
+{
+    "AlarmHistoryItems": [
+        {
+            "AlarmName": "AndysMotors-Agenda-Descartados-Critico",
+            "AlarmType": "MetricAlarm",
+            "Timestamp": "2026-12-09T15:23:22.847000-03:00",
+            "HistoryItemType": "StateUpdate",
+            "HistorySummary": "Alarm updated from ALARM to OK",
+            "HistoryData": "{\"version\":\"1.0\",\"oldState\":{\"stateValue\":\"ALARM\",\"stateReason\":\"Threshold Crossed: 2 out of the last 3 datapoints [30.0 (09/12/26 17:34:00), 1.0 (09/12/26 17:33:00)] were greater than or equal to the threshold (1.0) (minimum 2 datapoints for OK -> ALARM transition).\",\"stateReasonData\":{\"version\":\"1.0\",\"queryDate\":\"2026-12-09T17:35:22.838+0000\",\"startDate\":\"2026-12-09T17:32:00.000+0000\",\"statistic\":\"Sum\",\"period\":60,\"recentDatapoints\":[0.0,1.0,30.0],\"threshold\":1.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-12-09T17:34:00.000+0000\",\"sampleCount\":966.0,\"value\":30.0},{\"timestamp\":\"2026-12-09T17:33:00.000+0000\",\"sampleCount\":947.0,\"value\":1.0}]}},\"newState\":{\"stateValue\":\"OK\",\"stateReason\":\"Threshold Crossed: 2 out of the last 3 datapoints [0.0 (09/12/26 18:22:00), 0.0 (09/12/26 18:21:00)] were not greater than or equal to the threshold (1.0) (minimum 2 datapoints for ALARM -> OK transition).\",\"stateReasonData\":{\"version\":\"1.0\",\"queryDate\":\"2026-12-09T18:23:22.844+0000\",\"startDate\":\"2026-12-09T18:20:00.000+0000\",\"statistic\":\"Sum\",\"period\":60,\"recentDatapoints\":[18.0,0.0,0.0],\"threshold\":1.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-12-09T18:22:00.000+0000\",\"sampleCount\":2159.0,\"value\":0.0},{\"timestamp\":\"2026-12-09T18:21:00.000+0000\",\"sampleCount\":2185.0,\"value\":0.0}]}}}"
+        },
+        {
+            "AlarmName": "AndysMotors-CRM-Oportunidades-Huerfanas",
+            "AlarmType": "MetricAlarm",
+            "Timestamp": "2026-12-09T15:20:23.032000-03:00",
+            "HistoryItemType": "StateUpdate",
+            "HistorySummary": "Alarm updated from ALARM to OK",
+            "HistoryData": "{\"version\":\"1.0\",\"oldState\":{\"stateValue\":\"ALARM\",\"stateReason\":\"Threshold Crossed: 2 out of the last 3 datapoints [122.0 (09/12/26 17:54:00), 46.0 (09/12/26 17:53:00)] were greater than or equal to the threshold (1.0) (minimum 2 datapoints for OK -> ALARM transition).\",\"stateReasonData\":{\"version\":\"1.0\",\"queryDate\":\"2026-12-09T17:55:23.031+0000\",\"startDate\":\"2026-12-09T17:52:00.000+0000\",\"statistic\":\"Sum\",\"period\":60,\"recentDatapoints\":[0.0,46.0,122.0],\"threshold\":1.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-12-09T17:54:00.000+0000\",\"sampleCount\":2377.0,\"value\":122.0},{\"timestamp\":\"2026-12-09T17:53:00.000+0000\",\"sampleCount\":2325.0,\"value\":46.0}]}},\"newState\":{\"stateValue\":\"OK\",\"stateReason\":\"Threshold Crossed: 2 out of the last 3 datapoints [0.0 (09/12/26 18:19:00), 0.0 (09/12/26 18:18:00)] were not greater than or equal to the threshold (1.0) (minimum 2 datapoints for ALARM -> OK transition).\",\"stateReasonData\":{\"version\":\"1.0\",\"queryDate\":\"2026-12-09T18:20:23.030+0000\",\"startDate\":\"2026-12-09T18:17:00.000+0000\",\"statistic\":\"Sum\",\"period\":60,\"recentDatapoints\":[81.0,0.0,0.0],\"threshold\":1.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-12-09T18:19:00.000+0000\",\"sampleCount\":2245.0,\"value\":0.0},{\"timestamp\":\"2026-12-09T18:18:00.000+0000\",\"sampleCount\":2328.0,\"value\":0.0}]}}}"
+        },
+        {
+            "AlarmName": "AndysMotors-Pagos-Rechazos-Anomalos",
+            "AlarmType": "MetricAlarm",
+            "Timestamp": "2026-12-09T15:17:32.411000-03:00",
+            "HistoryItemType": "StateUpdate",
+            "HistorySummary": "Alarm updated from ALARM to OK",
+            "HistoryData": "{\"version\":\"1.0\",\"oldState\":{\"stateValue\":\"ALARM\",\"stateReason\":\"Threshold Crossed: 2 out of the last 3 datapoints [16.0 (09/12/26 17:58:00), 25.0 (09/12/26 17:57:00)] were greater than or equal to the threshold (15.0) (minimum 2 datapoints for OK -> ALARM transition).\",\"stateReasonData\":{\"version\":\"1.0\",\"queryDate\":\"2026-12-09T17:59:32.409+0000\",\"startDate\":\"2026-12-09T17:56:00.000+0000\",\"statistic\":\"Sum\",\"period\":60,\"recentDatapoints\":[5.0,25.0,16.0],\"threshold\":15.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-12-09T17:58:00.000+0000\",\"sampleCount\":2338.0,\"value\":16.0},{\"timestamp\":\"2026-12-09T17:57:00.000+0000\",\"sampleCount\":2416.0,\"value\":25.0}]}},\"newState\":{\"stateValue\":\"OK\",\"stateReason\":\"Threshold Crossed: 2 out of the last 3 datapoints [1.0 (09/12/26 18:16:00), 6.0 (09/12/26 18:15:00)] were not greater than or equal to the threshold (15.0) (minimum 2 datapoints for ALARM -> OK transition).\",\"stateReasonData\":{\"version\":\"1.0\",\"queryDate\":\"2026-12-09T18:17:32.410+0000\",\"startDate\":\"2026-12-09T18:14:00.000+0000\",\"statistic\":\"Sum\",\"period\":60,\"recentDatapoints\":[31.0,6.0,1.0],\"threshold\":15.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-12-09T18:16:00.000+0000\",\"sampleCount\":2370.0,\"value\":1.0},{\"timestamp\":\"2026-12-09T18:15:00.000+0000\",\"sampleCount\":2382.0,\"value\":6.0}]}}}"
+        },
+        {
+            "AlarmName": "AndysMotors-Pagos-Latencia-Proveedor",
+            "AlarmType": "MetricAlarm",
+            "Timestamp": "2026-12-09T15:15:39.465000-03:00",
+            "HistoryItemType": "StateUpdate",
+            "HistorySummary": "Alarm updated from ALARM to OK",
+            "HistoryData": "{\"version\":\"1.0\",\"oldState\":{\"stateValue\":\"ALARM\",\"stateReason\":\"Threshold Crossed: 2 out of the last 3 datapoints [45.0 (09/12/26 17:49:00), 14.0 (09/12/26 17:48:00)] were greater than or equal to the threshold (5.0) (minimum 2 datapoints for OK -> ALARM transition).\",\"stateReasonData\":{\"version\":\"1.0\",\"queryDate\":\"2026-12-09T17:50:39.462+0000\",\"startDate\":\"2026-12-09T17:47:00.000+0000\",\"statistic\":\"Sum\",\"period\":60,\"recentDatapoints\":[0.0,14.0,45.0],\"threshold\":5.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-12-09T17:49:00.000+0000\",\"sampleCount\":2245.0,\"value\":45.0},{\"timestamp\":\"2026-12-09T17:48:00.000+0000\",\"sampleCount\":2290.0,\"value\":14.0}]}},\"newState\":{\"stateValue\":\"OK\",\"stateReason\":\"Threshold Crossed: 2 out of the last 3 datapoints [0.0 (09/12/26 18:14:00), 0.0 (09/12/26 18:13:00)] were not greater than or equal to the threshold (5.0) (minimum 2 datapoints for ALARM -> OK transition).\",\"stateReasonData\":{\"version\":\"1.0\",\"queryDate\":\"2026-12-09T18:15:39.464+0000\",\"startDate\":\"2026-12-09T18:12:00.000+0000\",\"statistic\":\"Sum\",\"period\":60,\"recentDatapoints\":[53.0,0.0,0.0],\"threshold\":5.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-12-09T18:14:00.000+0000\",\"sampleCount\":2376.0,\"value\":0.0},{\"timestamp\":\"2026-12-09T18:13:00.000+0000\",\"sampleCount\":2357.0,\"value\":0.0}]}}}"
+        },
+        {
+            "AlarmName": "AndysMotors-Pagos-Rechazos-Anomalos",
+            "AlarmType": "MetricAlarm",
+            "Timestamp": "2026-12-09T14:59:32.424000-03:00",
+            "HistoryItemType": "StateUpdate",
+            "HistorySummary": "Alarm updated from OK to ALARM",
+            "HistoryData": "{\"version\":\"1.0\",\"oldState\":{\"stateValue\":\"OK\",\"stateReason\":\"Threshold Crossed: 1 out of the last 3 datapoints [0.0 (09/12/26 17:08:00)] was not greater than or equal to the threshold (8.0) and 2 missing datapoints were treated as [NonBreaching] (minimum 2 datapoints for ALARM -> OK transition).\",\"stateReasonData\":{\"version\":\"1.0\",\"queryDate\":\"2026-12-09T17:09:50.243+0000\",\"startDate\":\"2026-12-09T17:08:00.000+0000\",\"statistic\":\"Sum\",\"period\":60,\"recentDatapoints\":[0.0],\"threshold\":8.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-12-09T17:08:00.000+0000\",\"sampleCount\":50.0,\"value\":0.0},{\"timestamp\":\"2026-12-09T17:07:00.000+0000\"}]}},\"newState\":{\"stateValue\":\"ALARM\",\"stateReason\":\"Threshold Crossed: 2 out of the last 3 datapoints [16.0 (09/12/26 17:58:00), 25.0 (09/12/26 17:57:00)] were greater than or equal to the threshold (15.0) (minimum 2 datapoints for OK -> ALARM transition).\",\"stateReasonData\":{\"version\":\"1.0\",\"queryDate\":\"2026-12-09T17:59:32.409+0000\",\"startDate\":\"2026-12-09T17:56:00.000+0000\",\"statistic\":\"Sum\",\"period\":60,\"recentDatapoints\":[5.0,25.0,16.0],\"threshold\":15.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-12-09T17:58:00.000+0000\",\"sampleCount\":2338.0,\"value\":16.0},{\"timestamp\":\"2026-12-09T17:57:00.000+0000\",\"sampleCount\":2416.0,\"value\":25.0}]}}}"
+        },
+        {
+            "AlarmName": "AndysMotors-CRM-Oportunidades-Huerfanas",
+            "AlarmType": "MetricAlarm",
+            "Timestamp": "2026-12-09T14:55:23.032000-03:00",
+            "HistoryItemType": "StateUpdate",
+            "HistorySummary": "Alarm updated from OK to ALARM",
+            "HistoryData": "{\"version\":\"1.0\",\"oldState\":{\"stateValue\":\"OK\",\"stateReason\":\"Threshold Crossed: 1 out of the last 3 datapoints [0.0 (09/12/26 17:08:00)] was not greater than or equal to the threshold (1.0) and 2 missing datapoints were treated as [NonBreaching] (minimum 2 datapoints for ALARM -> OK transition).\",\"stateReasonData\":{\"version\":\"1.0\",\"queryDate\":\"2026-12-09T17:09:23.030+0000\",\"startDate\":\"2026-12-09T17:08:00.000+0000\",\"statistic\":\"Sum\",\"period\":60,\"recentDatapoints\":[0.0],\"threshold\":1.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-12-09T17:08:00.000+0000\",\"sampleCount\":50.0,\"value\":0.0},{\"timestamp\":\"2026-12-09T17:07:00.000+0000\"}]}},\"newState\":{\"stateValue\":\"ALARM\",\"stateReason\":\"Threshold Crossed: 2 out of the last 3 datapoints [122.0 (09/12/26 17:54:00), 46.0 (09/12/26 17:53:00)] were greater than or equal to the threshold (1.0) (minimum 2 datapoints for OK -> ALARM transition).\",\"stateReasonData\":{\"version\":\"1.0\",\"queryDate\":\"2026-12-09T17:55:23.031+0000\",\"startDate\":\"2026-12-09T17:52:00.000+0000\",\"statistic\":\"Sum\",\"period\":60,\"recentDatapoints\":[0.0,46.0,122.0],\"threshold\":1.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-12-09T17:54:00.000+0000\",\"sampleCount\":2377.0,\"value\":122.0},{\"timestamp\":\"2026-12-09T17:53:00.000+0000\",\"sampleCount\":2325.0,\"value\":46.0}]}}}"
+        },
+        {
+            "AlarmName": "AndysMotors-Pagos-Latencia-Proveedor",
+            "AlarmType": "MetricAlarm",
+            "Timestamp": "2026-12-09T14:50:39.463000-03:00",
+            "HistoryItemType": "StateUpdate",
+            "HistorySummary": "Alarm updated from OK to ALARM",
+            "HistoryData": "{\"version\":\"1.0\",\"oldState\":{\"stateValue\":\"OK\",\"stateReason\":\"Threshold Crossed: 1 out of the last 3 datapoints [0.0 (09/12/26 17:08:00)] was not greater than or equal to the threshold (5.0) and 2 missing datapoints were treated as [NonBreaching] (minimum 2 datapoints for ALARM -> OK transition).\",\"stateReasonData\":{\"version\":\"1.0\",\"queryDate\":\"2026-12-09T17:09:39.462+0000\",\"startDate\":\"2026-12-09T17:08:00.000+0000\",\"statistic\":\"Sum\",\"period\":60,\"recentDatapoints\":[0.0],\"threshold\":5.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-12-09T17:08:00.000+0000\",\"sampleCount\":50.0,\"value\":0.0},{\"timestamp\":\"2026-12-09T17:07:00.000+0000\"}]}},\"newState\":{\"stateValue\":\"ALARM\",\"stateReason\":\"Threshold Crossed: 2 out of the last 3 datapoints [45.0 (09/12/26 17:49:00), 14.0 (09/12/26 17:48:00)] were greater than or equal to the threshold (5.0) (minimum 2 datapoints for OK -> ALARM transition).\",\"stateReasonData\":{\"version\":\"1.0\",\"queryDate\":\"2026-12-09T17:50:39.462+0000\",\"startDate\":\"2026-12-09T17:47:00.000+0000\",\"statistic\":\"Sum\",\"period\":60,\"recentDatapoints\":[0.0,14.0,45.0],\"threshold\":5.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-12-09T17:49:00.000+0000\",\"sampleCount\":2245.0,\"value\":45.0},{\"timestamp\":\"2026-12-09T17:48:00.000+0000\",\"sampleCount\":2290.0,\"value\":14.0}]}}}"
+        },
+        {
+            "AlarmName": "AndysMotors-Agenda-Descartados-Critico",
+            "AlarmType": "MetricAlarm",
+            "Timestamp": "2026-12-09T14:35:22.840000-03:00",
+            "HistoryItemType": "StateUpdate",
+            "HistorySummary": "Alarm updated from OK to ALARM",
+            "HistoryData": "{\"version\":\"1.0\",\"oldState\":{\"stateValue\":\"OK\",\"stateReason\":\"Threshold Crossed: 2 out of the last 3 datapoints [0.0 (09/12/26 17:20:00), 0.0 (09/12/26 17:19:00)] were not greater than or equal to the threshold (1.0) (minimum 2 datapoints for ALARM -> OK transition).\",\"stateReasonData\":{\"version\":\"1.0\",\"queryDate\":\"2026-12-09T17:21:22.839+0000\",\"startDate\":\"2026-12-09T17:18:00.000+0000\",\"statistic\":\"Sum\",\"period\":60,\"recentDatapoints\":[26.0,0.0,0.0],\"threshold\":1.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-12-09T17:20:00.000+0000\",\"sampleCount\":946.0,\"value\":0.0},{\"timestamp\":\"2026-12-09T17:19:00.000+0000\",\"sampleCount\":939.0,\"value\":0.0}]}},\"newState\":{\"stateValue\":\"ALARM\",\"stateReason\":\"Threshold Crossed: 2 out of the last 3 datapoints [30.0 (09/12/26 17:34:00), 1.0 (09/12/26 17:33:00)] were greater than or equal to the threshold (1.0) (minimum 2 datapoints for OK -> ALARM transition).\",\"stateReasonData\":{\"version\":\"1.0\",\"queryDate\":\"2026-12-09T17:35:22.838+0000\",\"startDate\":\"2026-12-09T17:32:00.000+0000\",\"statistic\":\"Sum\",\"period\":60,\"recentDatapoints\":[0.0,1.0,30.0],\"threshold\":1.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-12-09T17:34:00.000+0000\",\"sampleCount\":966.0,\"value\":30.0},{\"timestamp\":\"2026-12-09T17:33:00.000+0000\",\"sampleCount\":947.0,\"value\":1.0}]}}}"
+        },
+        {
+            "AlarmName": "AndysMotors-Agenda-Descartados-Critico",
+            "AlarmType": "MetricAlarm",
+            "Timestamp": "2026-12-09T14:21:22.841000-03:00",
+            "HistoryItemType": "StateUpdate",
+            "HistorySummary": "Alarm updated from ALARM to OK",
+            "HistoryData": "{\"version\":\"1.0\",\"oldState\":{\"stateValue\":\"ALARM\",\"stateReason\":\"Threshold Crossed: 2 out of the last 3 datapoints [25.0 (09/12/26 17:16:00), 21.0 (09/12/26 17:15:00)] were greater than or equal to the threshold (1.0) (minimum 2 datapoints for OK -> ALARM transition).\",\"stateReasonData\":{\"version\":\"1.0\",\"queryDate\":\"2026-12-09T17:17:22.839+0000\",\"startDate\":\"2026-12-09T17:14:00.000+0000\",\"statistic\":\"Sum\",\"period\":60,\"recentDatapoints\":[0.0,21.0,25.0],\"threshold\":1.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-12-09T17:16:00.000+0000\",\"sampleCount\":979.0,\"value\":25.0},{\"timestamp\":\"2026-12-09T17:15:00.000+0000\",\"sampleCount\":964.0,\"value\":21.0}]}},\"newState\":{\"stateValue\":\"OK\",\"stateReason\":\"Threshold Crossed: 2 out of the last 3 datapoints [0.0 (09/12/26 17:20:00), 0.0 (09/12/26 17:19:00)] were not greater than or equal to the threshold (1.0) (minimum 2 datapoints for ALARM -> OK transition).\",\"stateReasonData\":{\"version\":\"1.0\",\"queryDate\":\"2026-12-09T17:21:22.839+0000\",\"startDate\":\"2026-12-09T17:18:00.000+0000\",\"statistic\":\"Sum\",\"period\":60,\"recentDatapoints\":[26.0,0.0,0.0],\"threshold\":1.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-12-09T17:20:00.000+0000\",\"sampleCount\":946.0,\"value\":0.0},{\"timestamp\":\"2026-12-09T17:19:00.000+0000\",\"sampleCount\":939.0,\"value\":0.0}]}}}"
+        },
+        {
+            "AlarmName": "AndysMotors-Agenda-Descartados-Critico",
+            "AlarmType": "MetricAlarm",
+            "Timestamp": "2026-12-09T14:17:22.840000-03:00",
+            "HistoryItemType": "StateUpdate",
+            "HistorySummary": "Alarm updated from OK to ALARM",
+            "HistoryData": "{\"version\":\"1.0\",\"oldState\":{\"stateValue\":\"OK\",\"stateReason\":\"Threshold Crossed: 1 out of the last 3 datapoints [0.0 (09/12/26 17:08:00)] was not greater than or equal to the threshold (1.0) and 2 missing datapoints were treated as [NonBreaching] (minimum 2 datapoints for ALARM -> OK transition).\",\"stateReasonData\":{\"version\":\"1.0\",\"queryDate\":\"2026-12-09T17:09:22.840+0000\",\"startDate\":\"2026-12-09T17:08:00.000+0000\",\"statistic\":\"Sum\",\"period\":60,\"recentDatapoints\":[0.0],\"threshold\":1.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-12-09T17:08:00.000+0000\",\"sampleCount\":50.0,\"value\":0.0},{\"timestamp\":\"2026-12-09T17:07:00.000+0000\"}]}},\"newState\":{\"stateValue\":\"ALARM\",\"stateReason\":\"Threshold Crossed: 2 out of the last 3 datapoints [25.0 (09/12/26 17:16:00), 21.0 (09/12/26 17:15:00)] were greater than or equal to the threshold (1.0) (minimum 2 datapoints for OK -> ALARM transition).\",\"stateReasonData\":{\"version\":\"1.0\",\"queryDate\":\"2026-12-09T17:17:22.839+0000\",\"startDate\":\"2026-12-09T17:14:00.000+0000\",\"statistic\":\"Sum\",\"period\":60,\"recentDatapoints\":[0.0,21.0,25.0],\"threshold\":1.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-12-09T17:16:00.000+0000\",\"sampleCount\":979.0,\"value\":25.0},{\"timestamp\":\"2026-12-09T17:15:00.000+0000\",\"sampleCount\":964.0,\"value\":21.0}]}}}"
+        },
+        {
+            "AlarmName": "AndysMotors-Logs-Sin-Ingesta",
+            "AlarmType": "MetricAlarm",
+            "Timestamp": "2026-12-09T14:10:17.848000-03:00",
+            "HistoryItemType": "StateUpdate",
+            "HistorySummary": "Alarm updated from INSUFFICIENT_DATA to OK",
+            "HistoryData": "{\"version\":\"1.0\",\"oldState\":{\"stateValue\":\"INSUFFICIENT_DATA\",\"stateReason\":\"Unchecked: Initial alarm creation\"},\"newState\":{\"stateValue\":\"OK\",\"stateReason\":\"Threshold Crossed: 2 out of the last 3 datapoints [68.0 (09/12/26 17:09:00), 49.0 (09/12/26 17:08:00)] were not less than the threshold (1.0) and 1 missing datapoint was treated as [Breaching] (minimum 1 datapoint for ALARM -> OK transition).\",\"stateReasonData\":{\"version\":\"1.0\",\"queryDate\":\"2026-12-09T17:10:17.847+0000\",\"startDate\":\"2026-12-09T17:08:00.000+0000\",\"statistic\":\"Sum\",\"period\":60,\"recentDatapoints\":[49.0,68.0],\"threshold\":1.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-12-09T17:09:00.000+0000\",\"sampleCount\":37.0,\"value\":68.0}]}}}"
+        }
+    ]
+}

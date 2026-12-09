@@ -1,0 +1,63 @@
+# =============================================================================
+# prometheus.yml — Recolección (pull) de las 6 plataformas, HAProxy y el host EC2
+# Validación: promtool check config prometheus.yml
+# =============================================================================
+
+global:
+  scrape_interval: 15s       # Cada 15 s se consulta /metrics de cada target (4 muestras por ventana de 1 min)
+  scrape_timeout: 10s        # Un target que no responde en 10 s cuenta como caído (up = 0)
+  evaluation_interval: 15s   # Frecuencia de evaluación de reglas (misma cadencia que el scrape)
+  external_labels:
+    empresa: andys-motors    # Identifica el origen si las métricas se federan o se envían a un backend central
+    entorno: staging         # Coherente con la etiqueta Entorno de AWS
+
+scrape_configs:
+  # --- Autoobservación ---------------------------------------------------------
+  - job_name: prometheus                     # El propio Prometheus (salud de la TSDB y del scrape)
+    static_configs:
+      - targets: ["localhost:9090"]          # Dentro del contenedor, localhost es Prometheus
+        labels: { capa: monitoreo, criticidad: media, dominio: plataforma-observabilidad }
+
+  # --- Infraestructura del host -----------------------------------------------
+  - job_name: node_exporter                  # CPU, memoria, disco y red de la EC2
+    static_configs:
+      - targets: ["host.docker.internal:9100"]  # node_exporter corre en la red del host (extra_hosts en el compose)
+        labels: { capa: infraestructura, criticidad: alta, dominio: host-ec2 }
+
+  # --- Borde -------------------------------------------------------------------
+  - job_name: haproxy                        # Vista del balanceador (exporter nativo de HAProxy)
+    static_configs:
+      - targets: ["haproxy:8404"]            # Nombre del servicio en la red demo_andys
+        labels: { capa: borde, criticidad: alta, dominio: entrada }
+
+  # --- Plataformas de negocio (Node.js + prom-client, /metrics) ----------------
+  # Un job por plataforma: up{job="agenda"} = 0 identifica de inmediato qué servicio cayó.
+  - job_name: web                            # Sitio público: visitas y agendamientos que el sitio CREE exitosos
+    static_configs:
+      - targets: ["web-api:8081"]
+        labels: { capa: aplicacion, criticidad: alta, dominio: canal-digital }
+
+  - job_name: stock                          # Consultas de stock y vehículos disponibles
+    static_configs:
+      - targets: ["stock-api:8082"]
+        labels: { capa: aplicacion, criticidad: media, dominio: inventario }
+
+  - job_name: agenda                         # Agendamientos solicitados vs. confirmados en BD (señal clave del incidente)
+    static_configs:
+      - targets: ["agenda-api:8083"]
+        labels: { capa: aplicacion, criticidad: critica, dominio: comercial }
+
+  - job_name: crm                            # Oportunidades creadas vs. vinculadas a un cliente
+    static_configs:
+      - targets: ["crm-api:8084"]
+        labels: { capa: aplicacion, criticidad: critica, dominio: comercial }
+
+  - job_name: pagos                          # Pagos por resultado y monto transado
+    static_configs:
+      - targets: ["pagos-api:8085"]
+        labels: { capa: aplicacion, criticidad: critica, dominio: finanzas }
+
+  - job_name: gateway                        # Proveedor externo de pagos simulado (autorizaciones por resultado)
+    static_configs:
+      - targets: ["gateway-externo:8086"]
+        labels: { capa: dependencia-externa, criticidad: critica, dominio: finanzas }
